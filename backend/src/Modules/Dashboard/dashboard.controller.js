@@ -1,4 +1,5 @@
 import prisma from "../../../prismaClient.js";
+import { StoreStatus } from "../../../generated/prisma/index.js";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -112,11 +113,13 @@ export const getAdminDashboard = async (req, res) => {
         },
         stores: {
           total: totalStores,
-          active: storesStatusMap["Activo"] ?? 0,
-          inactive: storesStatusMap["Inactivo"] ?? 0,
-          pending: storesStatusMap["Pendiente"] ?? 0,
-          incomplete: storesStatusMap["Incompleto"] ?? 0,
-          rejected: storesStatusMap["Rechazado"] ?? 0,
+          // groupBy devuelve el nombre del enum de Prisma ("Active"), no el
+          // valor guardado en la base ("Activo")
+          active: storesStatusMap[StoreStatus.Active] ?? 0,
+          inactive: storesStatusMap[StoreStatus.Inactive] ?? 0,
+          pending: storesStatusMap[StoreStatus.Pending] ?? 0,
+          incomplete: storesStatusMap[StoreStatus.Incomplete] ?? 0,
+          rejected: storesStatusMap[StoreStatus.Rejected] ?? 0,
         },
         products: { total: totalProducts, lowStock: lowStockProducts },
         suppliers: { active: totalSuppliers },

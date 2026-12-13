@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { FaLocationDot, FaPhone } from "react-icons/fa6";
 import { IoStorefrontSharp, IoArrowForward } from "react-icons/io5";
 import { MdLocationCity } from "react-icons/md";
@@ -14,15 +14,16 @@ const getPhotoUrl = (photo) => {
 };
 
 const CardProducto = ({ tienda }) => {
-  const [imgError, setImgError] = useState(false);
-  const [imgLoaded, setImgLoaded] = useState(false);
   const imagenUrl = getPhotoUrl(tienda.photo);
+  // Se guarda la URL que cargó (o falló) en vez de un booleano: si cambia la
+  // foto, el estado se reinicia solo. Un useEffect que reiniciara el booleano
+  // se ejecutaba después del onLoad de las imágenes en caché y dejaba el
+  // spinner visible para siempre.
+  const [loadedUrl, setLoadedUrl] = useState(null);
+  const [errorUrl, setErrorUrl] = useState(null);
+  const imgLoaded = loadedUrl === imagenUrl;
+  const imgError = errorUrl === imagenUrl;
   const abierto = estaAbierto(tienda.schedules);
-
-  useEffect(() => {
-    setImgError(false);
-    setImgLoaded(false);
-  }, [tienda.photo]);
 
   return (
     <Link
@@ -40,8 +41,8 @@ const CardProducto = ({ tienda }) => {
             <img
               src={imagenUrl}
               alt={tienda.name}
-              onLoad={() => setImgLoaded(true)}
-              onError={() => setImgError(true)}
+              onLoad={() => setLoadedUrl(imagenUrl)}
+              onError={() => setErrorUrl(imagenUrl)}
               className={`w-full h-full object-cover group-hover:scale-105 transition-all duration-500 ${
                 imgLoaded ? "opacity-100" : "opacity-0"
               }`}

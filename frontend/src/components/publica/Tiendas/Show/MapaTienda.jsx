@@ -31,8 +31,8 @@ const MapaTienda = ({ tienda }) => {
           className="h-full w-full"
         >
           <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           />
           <Marker position={[lat, lng]} icon={defaultIcon}>
             <Popup minWidth={220} maxWidth={260}>

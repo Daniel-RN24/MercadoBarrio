@@ -99,7 +99,13 @@ const MiTienda = () => {
             storeCategoryId: s.storeCategoryId ?? "",
           });
           if (s.photo) {
-            setPreviewUrl(`${import.meta.env.VITE_BACKEND_URL}${s.photo}`);
+            // Las fotos subidas llegan como ruta relativa ("/uploads/..."),
+            // pero también puede ser una URL absoluta
+            setPreviewUrl(
+              s.photo.startsWith("http")
+                ? s.photo
+                : `${import.meta.env.VITE_BACKEND_URL}${s.photo}`,
+            );
           }
         }
       } catch (error) {
@@ -410,8 +416,8 @@ const MiTienda = () => {
                     <div className="rounded-2xl overflow-hidden border border-outline-variant h-48 sm:h-72 w-full z-0">
                       <MapContainer center={[latNum, lngNum]} zoom={16} scrollWheelZoom={false} className="h-full w-full">
                         <TileLayer
-                          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-                          attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+                          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                         />
                         <RecenterMap lat={latNum} lng={lngNum} />
                         <Marker position={[latNum, lngNum]} icon={defaultIcon}>
