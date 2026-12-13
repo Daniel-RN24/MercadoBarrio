@@ -11,7 +11,7 @@ import userRouter from "./src/Modules/Usuarios/usuarios.routes.js";
 import errorHandler from "./src/middlewares/ErrorMiddleware.js";
 import roleRouter from "./src/Modules/Roles/roles.routes.js";
 import productCategoryRouter from "./src/Modules/CategoriasProductos/categoriasProductos.routes.js";
-import unitOfMeasureRouter from "./src/Modules/UnidadesMedida/unidadesmedida.routes.js";
+import unitOfMeasureRouter from "./src/Modules/UnidadesMedida/unidadesMedida.routes.js";
 import storeCategoryRouter from "./src/Modules/CategoriasTiendas/categoriasTiendas.routes.js";
 import attendanceScheduleRouter from "./src/Modules/HorariosAtencion/horariosatencion.routes.js";
 import movementRouter from "./src/Modules/Movimientos/movimientos.routes.js";
